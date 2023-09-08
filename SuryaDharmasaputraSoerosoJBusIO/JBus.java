@@ -3,7 +3,7 @@ package SuryaDharmasaputraSoerosoJBusIO;
 public class JBus{
 
         public static void main(String[] args){
-            System.out.println("sip");
+            
         }
         
         public static int getBusId(){
@@ -23,7 +23,7 @@ public class JBus{
                 return 0.0f;
             }
             else{
-                float persentase = (beforeDiscount - afterDiscount) * 100;
+                float persentase = (beforeDiscount - afterDiscount) / 10;
                 return persentase;
             }
         }
@@ -33,7 +33,7 @@ public class JBus{
                 return 0;
             }
             else{
-                float hargaDiskon = price * (100 - discountPercentage);
+                float hargaDiskon = (price * (100 - discountPercentage))/100;
                 return (int)hargaDiskon;
             }
         }
