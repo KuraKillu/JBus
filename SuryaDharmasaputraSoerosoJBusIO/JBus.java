@@ -18,13 +18,12 @@ public class JBus{
             return true;
         }
         
-        public static float getDiscountPercentage(int beforeDiscount, int afterDiscount){
-            if (beforeDiscount < afterDiscount){
-                return 0.0f;
-            }
-            else{
-                float persentase = (beforeDiscount - afterDiscount) / 10;
+        public static float getDiscountPercentage(int beforeDiscount, int afterDiscount){          
+            if (beforeDiscount != afterDiscount){
+                float persentase = ((float)beforeDiscount - (float)afterDiscount)/(float)beforeDiscount * 100;
                 return persentase;
+            }else{
+                return 0.0f;
             }
         }
         
@@ -39,7 +38,7 @@ public class JBus{
         }
         
         public static int getOriginalPrice(int discountedPrice, float discountPercentage){
-            float original = (discountedPrice/(100-discountPercentage)) * 100;
+            float original = (discountedPrice/(100 - discountPercentage)) * 100;
             
             return (int) original;
         }
@@ -56,7 +55,7 @@ public class JBus{
         }
         
         public static int getTotalPrice(int price, int numberOfSeat){
-            int admin = getAdminFee(price);
+            int admin = getAdminFee(price * numberOfSeat);
             int harga = (numberOfSeat * price) + admin;
             
             return harga;
