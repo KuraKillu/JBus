@@ -7,4 +7,22 @@ public class Rating
   public Rating(){
       this.count = this.total = 0;
   }
+  
+  public void insert(int rating){
+      this.total += rating;
+      this.total = ++ this.count;
+  }
+  
+  public long getTotal(){
+      return this.total;
+  }
+  
+  public double getAverage(){
+      double rating = this.total * this.count/2;
+      return rating;
+  }
+  
+  public long getCount(){
+      return this.count;
+  }
 }
