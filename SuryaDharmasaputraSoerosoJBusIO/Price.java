@@ -17,25 +17,23 @@ public class Price
     }
     public Price(double price, double rebate){
         this.price = price;
-        this.rebate = discount;
+        this.rebate = rebate;
         this.discount = 0;
     } 
     
     private double getDiscountedPrice(){
-        if(this.discount >= 100){
-            return 0;
+        if(this.discount >= 100.0){
+            return 0.0;
         }else{
-            return this.price - this.discount;
+            return this.price - (this.discount/100 * this.price);
         }
     }
     
     private double getRebatedPrice(){
-        double hargaRebated = this.price - this.rebate;
-        
         if (this.rebate > this.price){
-            return 2*hargaRebated - hargaRebated; 
+            return 0.0;
         }else{
-            return hargaRebated;
+            return this.price - this.rebate;
         }
     }
 }
