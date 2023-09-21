@@ -22,7 +22,7 @@ public class Voucher
    
    public boolean canApply (Price price){
        if(price.price > this.minimum){
-           if(this.used = false){
+           if(this.used == false){
                return true;
            }else{
                return false;
