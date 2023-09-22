@@ -1,14 +1,14 @@
 package SuryaDharmasaputraSoerosoJBusIO;
 
-public class Voucher
-{
+public class Voucher extends Serializable{
    public String name;
    private boolean used;
    public double minimum, cut;
    public int code;
    public Type type;
    
-   public Voucher (String name, int code, Type type, double minimum, double cut){  
+   public Voucher (int id, String name, int code, Type type, double minimum, double cut){  
+       super (id);
        this.name = name;
        this.used = false;
        this.minimum = minimum;
