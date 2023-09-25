@@ -31,6 +31,6 @@ public class Rating
   }
   
   public String toString(){
-      return "Count: " + this.count + " Total: " + this.total;
+      return "\nCount: " + this.count + "\nTotal: " + this.total;
   }
 }

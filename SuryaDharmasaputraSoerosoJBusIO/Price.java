@@ -40,6 +40,6 @@ public class Price
     }*/
     
     public String toString(){
-        return "price: "+ this.price +" rebate: " + this.rebate;
+        return "\n>price: "+ this.price +"\n>rebate: " + this.rebate;
     }
 }

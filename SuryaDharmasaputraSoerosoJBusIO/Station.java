@@ -12,7 +12,8 @@ public class Station extends Serializable
         this.address = address;
     }
     
-    public String print(){
-        return " Nama Stasiun: " + this.stationName + "City: " + this.city + " Alamat: " + this.address;
+    public String toString(){
+        return "\n>Nama Stasiun: " + this.stationName + "\n>City: " + this.city 
+        + "\n>Alamat: " + this.address;
     }
 }

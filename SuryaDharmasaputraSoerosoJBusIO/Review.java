@@ -11,6 +11,6 @@ public class Review extends Serializable
     }
     
     public String toString(){
-        return "tanggal: " + this.date + " Deskripsi: " + this.desc;
+        return "tanggal: " + this.date + "\n" + "Deskripsi: " + this.desc + "\n";
     }
 }

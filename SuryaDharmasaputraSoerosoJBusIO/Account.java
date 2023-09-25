@@ -11,6 +11,6 @@ public class Account extends Serializable{
     }
     
     public String toString(){
-        return "email: " + this.email + " nama: " + this.name + " Pass: " + this.password;
+        return "\nemail: " + this.email + "\nnama: " + this.name + "\nPass: " + this.password;
     }
 }
