@@ -13,15 +13,16 @@ public class Payment extends Invoice
         this.busSeat = busSeat;
     }
     
-   /* public Payment (int id, Account buyer, Renter renter, String time, int busId,
+   public Payment (int id, Account buyer, Renter renter, String time, int busId,
     String departureDate, String busSeat){
+        super (id, buyer, renter, time);
         this.busId = busId;
         this.departureDate = departureDate;
         this.busSeat = busSeat;
-    }*/
+    }
     
-    public String print(){
-        return this.busId + " " + this.departureDate + " " + this.busSeat;
+    public String toString(){
+        return "ID Bus: " + this.busId + " Tanggal Keberangkatan: " + this.departureDate + " Nomor Kursi: " + this.busSeat;
     }
     
     public int getBusId(){

@@ -9,4 +9,8 @@ public class Account extends Serializable{
         this.name = name;
         this.password = password;
     }
+    
+    public String toString(){
+        return "email: " + this.email + " nama: " + this.name + " Pass: " + this.password;
+    }
 }

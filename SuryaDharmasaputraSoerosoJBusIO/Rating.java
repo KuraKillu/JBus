@@ -29,4 +29,8 @@ public class Rating
   public long getCount(){
       return this.count;
   }
+  
+  public String toString(){
+      return "Count: " + this.count + " Total: " + this.total;
+  }
 }

@@ -10,11 +10,13 @@ public class Price
         //this.discount= 0;
         this.rebate = 0;
     }
+    
     /*public Price (double price, int discount){
         this.price = price;
         this.discount = discount;
         this.rebate = 0;
     }*/
+    
     public Price(double price, double rebate){
         this.price = price;
         this.rebate = rebate;
@@ -36,4 +38,8 @@ public class Price
             return this.price - this.rebate;
         }
     }*/
+    
+    public String toString(){
+        return "price: "+ this.price +" rebate: " + this.rebate;
+    }
 }
