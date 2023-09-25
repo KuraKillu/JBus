@@ -25,7 +25,7 @@ public class Bus extends Serializable
     
     public String toString(){
         return " Nama: " + this.name + " Fasilitas: " + this.facility + " Harga: " + this.price 
-        + "kapasitas: " + this.capacity + " Tipe Bus: " + this.busType + " Kota: " + this.city + 
-        " Keberangkatan: " + this.departure + " Kedatangan: " + this.arrival;
+        + " kapasitas: " + this.capacity + " Tipe Bus: " + this.busType + " Kota: " + this.city + 
+        " Keberangkatan: " + this.departure.stationName + " Kedatangan: " + this.arrival.stationName;
     }
 }
