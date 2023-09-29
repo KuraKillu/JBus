@@ -1,6 +1,7 @@
 package SuryaDharmasaputraSoerosoJBusIO;
 
-public class Account extends Serializable{
+public class Account extends Serializable implements FileParser{
+    
     public String email, name, password;
     
     public Account (int id,String name, String email, String password){
@@ -12,5 +13,13 @@ public class Account extends Serializable{
     
     public String toString(){
         return "\nemail: " + this.email + "\nnama: " + this.name + "\nPass: " + this.password;
+    }
+    
+    public boolean read(String content){
+        return true;
+    }
+    
+    public Object write(){
+        return 0;
     }
 }

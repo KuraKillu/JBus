@@ -1,6 +1,6 @@
 package SuryaDharmasaputraSoerosoJBusIO;
 
-public class Bus extends Serializable
+public class Bus extends Serializable implements FileParser
 {
     public int capacity;
     public Facility facility;
@@ -29,5 +29,13 @@ public class Bus extends Serializable
         + "\nTipe Bus: " + this.busType + "\nKota: " + this.city + 
         "\nKeberangkatan: " + this.departure + "\nKedatangan: " 
         + this.arrival;
+    }
+    
+    public boolean read(String content){
+        return true;
+    }
+    
+    public Object write(){
+        return 0;
     }
 }

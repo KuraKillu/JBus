@@ -1,6 +1,6 @@
 package SuryaDharmasaputraSoerosoJBusIO;
 
-public class Voucher extends Serializable{
+public class Voucher extends Serializable implements FileParser{
    public String name;
    private boolean used;
    public double minimum, cut;
@@ -47,5 +47,13 @@ public class Voucher extends Serializable{
               return price.price - this.cut; 
            }
        }
+   }
+   
+   public boolean read (String content){
+       return true;
+   }
+   
+   public Object write(){
+       return 0;
    }
 }
