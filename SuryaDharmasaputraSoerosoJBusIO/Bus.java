@@ -50,7 +50,7 @@ public class Bus extends Serializable implements FileParser
     }
     
     public void printSchedule(Schedule schedule){
-        System.out.println("Tanggal Keberangkatan: " + this.departure + "\nDaftar kursi dan ketersediaan kursi:"
-        + this.schedules);
+        System.out.println("Tanggal Keberangkatan: " + schedule.departureSchedule + "\nDaftar kursi dan ketersediaan kursi:"
+        + schedule.SeatAvailability);
     }
 }
