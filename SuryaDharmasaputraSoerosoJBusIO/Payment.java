@@ -39,6 +39,6 @@ public class Payment extends Invoice{
     
     public String getTime (){
         SimpleDateFormat penanggalan = new SimpleDateFormat("MM dd, yyyy k:m:s");
-        return penanggalan.format(departureDate);
+        return penanggalan.format(departureDate.getTime());
     }
 }
