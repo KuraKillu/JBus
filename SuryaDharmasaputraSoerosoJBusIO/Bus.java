@@ -1,4 +1,5 @@
 package SuryaDharmasaputraSoerosoJBusIO;
+import java.util.*;
 
 public class Bus extends Serializable implements FileParser
 {
@@ -9,6 +10,7 @@ public class Bus extends Serializable implements FileParser
     public Station departure, arrival;
     public BusType busType;
     public City city;
+    public List<Schedule> schedules;
     
     public Bus(int id, String name, Facility facility, Price price, int capacity, BusType busType,
     City city, Station departure, Station arrival){
@@ -21,6 +23,8 @@ public class Bus extends Serializable implements FileParser
         this.city = city;
         this.departure = departure;
         this.arrival = arrival;
+        ArrayList<Schedule> jadwal = new ArrayList<>();
+        this.schedules = jadwal;
     }
     
     public String toString(){
@@ -37,5 +41,16 @@ public class Bus extends Serializable implements FileParser
     
     public Object write(){
         return 0;
+    }
+    
+    public void addSchedule(Calendar calendar){
+        Schedule jadwal = new Schedule(calendar, capacity);
+        
+        this.schedules.add(jadwal);
+    }
+    
+    public void printSchedule(Schedule schedule){
+        System.out.println("Tanggal Keberangkatan: " + this.departure + "\nDaftar kursi dan ketersediaan kursi:"
+        + this.schedules);
     }
 }

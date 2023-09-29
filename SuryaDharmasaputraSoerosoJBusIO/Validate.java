@@ -7,7 +7,7 @@ public class Validate
         
     }
     
-    public static ArrayList<Price> filter(Price[] list, int value, boolean less){
+    public static ArrayList <Price> filter(Price[] list, int value, boolean less){
         ArrayList <Price> listNew = new ArrayList<Price>();
         if (less == true){
             for (Price harga: list){
