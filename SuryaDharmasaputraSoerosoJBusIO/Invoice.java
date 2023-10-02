@@ -1,5 +1,6 @@
 package SuryaDharmasaputraSoerosoJBusIO;
-import java.util.Calendar;
+import java.util.*;
+import java.sql.Timestamp;
 
 public class Invoice extends Serializable
 {
@@ -16,7 +17,7 @@ public class Invoice extends Serializable
         SUCCESS;
     }
     
-    public Calendar time;
+    public Timestamp time;
     public int buyerId, renterId;
     public BusRating rating;
     public PaymentStatus status;
@@ -25,18 +26,24 @@ public class Invoice extends Serializable
         super (id);
         this.buyerId = buyerId;
         this.renterId = renterId;
-        this.time = Calendar.getInstance();
         this.rating = BusRating.NONE;
         this.status = PaymentStatus.WAITING;
+        
+        long now = System.currentTimeMillis();
+        Timestamp waktuSekarang = new Timestamp(now);
+        this.time = waktuSekarang;
     }
     
     public Invoice (int id, Account buyer, Renter renter){
         super (id);
         this.buyerId = buyer.id;
         this.renterId = renter.id;
-        this.time = Calendar.getInstance();
         this.rating = BusRating.NONE;
         this.status = PaymentStatus.WAITING;
+        
+        long now = System.currentTimeMillis();
+        Timestamp waktuSekarang = new Timestamp(now);
+        this.time = waktuSekarang;
     }
     
     public String toString(){

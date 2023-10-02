@@ -7,19 +7,17 @@ public class Validate
         
     }
     
-    public static ArrayList <Price> filter(Price[] list, int value, boolean less){
-        ArrayList <Price> listNew = new ArrayList<Price>();
-        if (less == true){
-            for (Price harga: list){
+    public static ArrayList<Double> filter(Price[] list, int value, boolean less){
+        ArrayList<Double> listNew = new ArrayList<Double>();
+        for (Price harga: list){
+            if (less){
                 if(harga.price <= value){
-                    listNew.add(harga);
+                    listNew.add(harga.price);
                 }
             }
-        }
-        else{
-            for (Price harga: list){
+            else{
                 if(harga.price > value){
-                    listNew.add(harga);
+                    listNew.add(harga.price);
                 }
             }
         }

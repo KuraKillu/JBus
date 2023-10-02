@@ -1,5 +1,6 @@
 package SuryaDharmasaputraSoerosoJBusIO;
 import java.util.*;
+import java.sql.*;
 
 public class Bus extends Serializable implements FileParser
 {
@@ -28,11 +29,8 @@ public class Bus extends Serializable implements FileParser
     }
     
     public String toString(){
-        return "Nama: " + this.name + "\nFasilitas: " + this.facility 
-        + "\nHarga: " + this.price + "\nkapasitas: " + this.capacity 
-        + "\nTipe Bus: " + this.busType + "\nKota: " + this.city + 
-        "\nKeberangkatan: " + this.departure + "\nKedatangan: " 
-        + this.arrival;
+        return "Nama: " + this.name + "\nFasilitas: " + this.facility + "\nHarga: " + this.price + "\nkapasitas: " + this.capacity + "\nTipe Bus: " + this.busType + "\nKota: " + this.city + 
+        "\nKeberangkatan: " + this.departure + "\nKedatangan: " + this.arrival;
     }
     
     public boolean read(String content){
@@ -43,14 +41,13 @@ public class Bus extends Serializable implements FileParser
         return 0;
     }
     
-    public void addSchedule(Calendar calendar){
-        Schedule jadwal = new Schedule(calendar, capacity);
-        
+    public void addSchedule(Timestamp schedule){
+        Schedule jadwal = new Schedule(schedule, capacity);
         this.schedules.add(jadwal);
     }
     
-    public void printSchedule(Schedule schedule){
-        System.out.println("Tanggal Keberangkatan: " + schedule.departureSchedule + "\nDaftar kursi dan ketersediaan kursi:"
-        + schedule.SeatAvailability);
-    }
+    /*public void printSchedule(Schedule schedule){
+        System.out.println("Tanggal Keberangkatan: " + schedule.departureSchedule.getTime() + "\nDaftar kursi dan ketersediaan kursi:"
+        + schedule.seatAvailability);
+    }*/
 }
