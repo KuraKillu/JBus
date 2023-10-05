@@ -4,19 +4,18 @@ import java.util.*;
 import java.sql.*;
 
 public class JBus{
-
-        public static Bus createBus ()
-    {
+    /*public static Bus createBus () {
         Price price = new Price(750000, 5);
         Station departure = new Station(2, "Depok Terminal", City.DEPOK, "Jl.Margonda Raya");
         Station arrival = new Station(3, "Halte UI", City.JAKARTA, "Universitas Indonesia");
         Bus bus = new Bus(1, "Busway", Facility.AC, price, 25, BusType.REGULER, City.DEPOK, departure, arrival );
         
         return bus;
-    }
+    }*/
 
     public static void main(String[] args) {
-        Bus b = createBus();
+        System.out.println("Hello from IntelliJ!");
+        /*Bus b = createBus();
         // Payment
         Timestamp schedule1 = Timestamp.valueOf("2023-7-18 15:00:00");
         Timestamp schedule2 = Timestamp.valueOf("2023-7-20 12:00:00");
@@ -45,6 +44,6 @@ public class JBus{
         System.out.println(Payment.makeBooking(t3, "IO01", b));
 
         System.out.println("\nUpdated Schedule\n");
-        b.schedules.forEach(Schedule :: printSchedule);
+        b.schedules.forEach(Schedule :: printSchedule);*/
     }
 }
