@@ -7,8 +7,7 @@ public class Voucher extends Serializable implements FileParser{
    public int code;
    public Type type;
    
-   public Voucher (int id, String name, int code, Type type, double minimum, double cut){  
-       super (id);
+   public Voucher (int id, String name, int code, Type type, double minimum, double cut){
        this.name = name;
        this.used = false;
        this.minimum = minimum;

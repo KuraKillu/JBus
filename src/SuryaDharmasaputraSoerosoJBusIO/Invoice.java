@@ -22,8 +22,7 @@ public class Invoice extends Serializable
     public BusRating rating;
     public PaymentStatus status;
     
-    protected Invoice (int id, int buyerId, int renterId){
-        super (id);
+    protected Invoice (int buyerId, int renterId){
         this.buyerId = buyerId;
         this.renterId = renterId;
         this.rating = BusRating.NONE;
@@ -34,8 +33,7 @@ public class Invoice extends Serializable
         this.time = waktuSekarang;
     }
     
-    public Invoice (int id, Account buyer, Renter renter){
-        super (id);
+    public Invoice (Account buyer, Renter renter){
         this.buyerId = buyer.id;
         this.renterId = renter.id;
         this.rating = BusRating.NONE;
