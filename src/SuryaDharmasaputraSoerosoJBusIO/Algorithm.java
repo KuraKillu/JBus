@@ -1,9 +1,39 @@
 package SuryaDharmasaputraSoerosoJBusIO;
 import java.util.*;
+import java.util.stream.Stream;
 
 public class Algorithm {
     private Algorithm () {
 
+    }
+
+    public static <T> List<T> paginate (T[] array, int page, int pageSize, Predicate <T> pred){
+        Iterator <T> iterator = Arrays.stream(array).iterator();
+        return paginate(iterator, page, pageSize, pred);
+    }
+
+    public static <T> List<T> paginate (Iterable <T> iterable, int page, int pageSize, Predicate <T> pred){
+        Iterator <T> it =  iterable.iterator();
+        return paginate(it, page, pageSize, pred);
+    }
+
+    public static <T> List<T> paginate (Iterator <T> iterator, int page, int pageSize, Predicate <T> pred){
+        List <T> newList = new ArrayList<T>();
+        int numPage = 0; int numSize = 0;
+        while (iterator.hasNext()){
+            T current = iterator.next();
+            if(pred.predicate(current)){
+                numPage++;
+                if (page*pageSize < numPage && pageSize*(1+page) >= numPage){
+                    newList.add(current);
+                    numSize += 1;
+                }
+            }
+            if(numSize == pageSize){
+                break;
+            }
+        }
+        return newList;
     }
 
     public static <T> boolean exists(T[] array, T value){

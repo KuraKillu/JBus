@@ -41,18 +41,39 @@ public class Payment extends Invoice{
         SimpleDateFormat penanggalan = new SimpleDateFormat("MMMM dd, yyyy k:m:s");
         return penanggalan.format(departureDate.getTime());
     }
+
+    public static Schedule availableSchedule (Timestamp departureDate, String seat, Bus bus){
+        for (Schedule schedule : bus.schedules) {
+            if (departureDate.equals(schedule.departureSchedule) && schedule.isSeatAvailable(seat)) {
+                return schedule;
+            }
+        }
+        return null;
+    }
+
+    public static Schedule availableSchedule (Timestamp departureDate, List<String> seat, Bus bus){
+        for (Schedule schedule : bus.schedules) {
+            if (departureDate.equals(schedule.departureSchedule) && schedule.isSeatAvailable(seat)) {
+                return schedule;
+            }
+        }
+        return null;
+    }
     
-    public static boolean isAvailable(Timestamp departureSchedule, String seat, Bus bus){
-        for (Schedule jadwal : bus.schedules){
-            if(jadwal.departureSchedule.equals(departureSchedule) && jadwal.isSeatAvailable(seat)){
-                return true;
+    public static boolean makeBooking(Timestamp departureSchedule, String seat, Bus bus){
+        if (availableSchedule (departureSchedule, seat, bus) != null){
+            for (Schedule jadwal : bus.schedules){
+                if(jadwal.isSeatAvailable(seat) && jadwal.departureSchedule.equals(departureSchedule)) {
+                    jadwal.bookSeat(seat);
+                    return true;
+                }
             }
         }
         return false;
     }
-    
-    public static boolean makeBooking(Timestamp departureSchedule, String seat, Bus bus){
-        if (isAvailable (departureSchedule, seat, bus) == true){
+
+    public static boolean makeBooking(Timestamp departureSchedule, List<String> seat, Bus bus){
+        if (availableSchedule (departureSchedule, seat, bus) != null){
             for (Schedule jadwal : bus.schedules){
                 if(jadwal.isSeatAvailable(seat) && jadwal.departureSchedule.equals(departureSchedule)) {
                     jadwal.bookSeat(seat);
