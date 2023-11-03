@@ -1,6 +1,6 @@
 package SuryaDharmasaputraSoerosoJBusIO;
 
-public class Account extends Serializable implements FileParser{
+public class Account extends Serializable{
     
     public String email, name, password;
     

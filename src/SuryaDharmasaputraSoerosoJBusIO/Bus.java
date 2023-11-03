@@ -2,8 +2,7 @@ package SuryaDharmasaputraSoerosoJBusIO;
 import java.util.*;
 import java.sql.*;
 
-public class Bus extends Serializable implements FileParser
-{
+public class Bus extends Serializable {
     public int capacity;
     public Facility facility;
     public String name;
@@ -12,9 +11,9 @@ public class Bus extends Serializable implements FileParser
     public BusType busType;
     public City city;
     public List<Schedule> schedules;
-    
+
     public Bus(String name, Facility facility, Price price, int capacity, BusType busType,
-    City city, Station departure, Station arrival){
+               City city, Station departure, Station arrival) {
         this.name = name;
         this.capacity = capacity;
         this.facility = facility;
@@ -26,27 +25,27 @@ public class Bus extends Serializable implements FileParser
         ArrayList<Schedule> jadwal = new ArrayList<>();
         this.schedules = jadwal;
     }
-    
-    public String toString(){
-        return "Nama: " + this.name + "\nFasilitas: " + this.facility + "\nHarga: " + this.price + "\nkapasitas: " + this.capacity + "\nTipe Bus: " + this.busType + "\nKota: " + this.city + 
-        "\nKeberangkatan: " + this.departure + "\nKedatangan: " + this.arrival;
+
+    public String toString() {
+        return "Nama: " + this.name + "\nFasilitas: " + this.facility + "\nHarga: " + this.price + "\nkapasitas: " + this.capacity + "\nTipe Bus: " + this.busType + "\nKota: " + this.city +
+                "\nKeberangkatan: " + this.departure + "\nKedatangan: " + this.arrival +"\n";
     }
-    
-    public boolean read(String content){
+
+    public boolean read(String content) {
         return true;
     }
-    
-    public Object write(){
+
+    public Object write() {
         return 0;
     }
-    
-    public void addSchedule(Timestamp schedule){
-        Schedule jadwal = new Schedule(schedule, capacity);
+
+    public void addSchedule(Timestamp schedule) throws IllegalStateException {
+        for (Schedule tanggal : schedules) {
+            if (tanggal.departureSchedule.equals(schedule)) {
+                throw new IllegalArgumentException ("Jadwal sudah ada, silahkan pilih jadwal lain");
+            }
+        }
+        Schedule jadwal = new Schedule(schedule, this.capacity);
         this.schedules.add(jadwal);
     }
-    
-    /*public void printSchedule(Schedule schedule){
-        System.out.println("Tanggal Keberangkatan: " + schedule.departureSchedule.getTime() + "\nDaftar kursi dan ketersediaan kursi:"
-        + schedule.seatAvailability);
-    }*/
 }

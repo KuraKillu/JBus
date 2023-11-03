@@ -4,14 +4,15 @@ import java.util.HashMap;
 
 public class Serializable{
     public final int id;
-    private static HashMap <Class<?>, Integer> mapCounter  = new HashMap<Class<?>, Integer>();
+    private static HashMap <Class<?>, Integer> mapCounter  = new HashMap<>();
 
     protected  Serializable(){
-        if (mapCounter == null){
+        if (mapCounter.containsKey(getClass())==false){
             this.id = 0;
+            mapCounter.put(getClass(),0);
         }
         else{
-            mapCounter.put(getClass(), mapCounter.get(getClass()) + 1);
+            mapCounter.replace(getClass(), mapCounter.get(getClass()) + 1);
             this.id = mapCounter.get(getClass());
         }
     }
@@ -29,18 +30,13 @@ public class Serializable{
     }
 
     public boolean equals(Serializable serializable){
-        if(serializable.id == this.id){
-            return true;
-        }
-        return false;
+        return serializable.id == this.id;
     }
 
     public boolean equals(Object object){
         if (object instanceof Serializable){
             Serializable id = (Serializable)object;
-            if (id.id == this.id){
-                return true;
-            }
+            return id.id == this.id;
         }
         return false;
     }
