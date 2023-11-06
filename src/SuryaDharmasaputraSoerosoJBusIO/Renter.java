@@ -6,29 +6,23 @@ import java.util.regex.Pattern;
 public class Renter extends Serializable{
     
     public String address, companyName;
-    public int phoneNumber;
-    private final String REGEX_NAME = "^([A-Z])([a-zA-Z0-9_]{3,19})";
-    private final String REGEX_PHONE = "[0-9]{9,12}";
+    public String phoneNumber;
+    private final static String REGEX_NAME = "^([A-Z])([a-zA-Z0-9_]{3,19})";
+    private final static String REGEX_PHONE = "[0-9]{9,12}";
     
     public Renter(String companyName){
         this.companyName = companyName;
-        phoneNumber = 0;
+        phoneNumber = "";
         address = "";
     }
     
-    public Renter (String companyName, String address){
-        this.companyName = companyName;
-        this.address = address;
-        phoneNumber = 0;
-    }
-    
-    public Renter (String companyName, int phoneNumber){
+    public Renter (String companyName, String phoneNumber){
         this.companyName = companyName;
         this.phoneNumber = phoneNumber;
-        address = "";
+        this.address = "";
     }
     
-    public Renter (String companyName, int phoneNumber, String address){
+    public Renter (String companyName, String phoneNumber, String address){
         this.companyName = companyName;
         this.phoneNumber = phoneNumber;
         this.address = address;
@@ -38,7 +32,7 @@ public class Renter extends Serializable{
         Pattern namePattern = Pattern.compile(REGEX_NAME);
         Pattern numberPattern = Pattern.compile(REGEX_PHONE);
 
-        Matcher nameFound = namePattern.matcher(Integer.toString(phoneNumber));
+        Matcher nameFound = namePattern.matcher(phoneNumber);
         Matcher numberFound = numberPattern.matcher(companyName);
 
         boolean name = nameFound.find();

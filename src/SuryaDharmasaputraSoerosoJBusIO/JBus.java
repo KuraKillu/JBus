@@ -52,10 +52,16 @@ public class JBus {
     }
     public static void main(String[] args) {
         try{
-            String filepath = "C:\\Users\\Surya\\Documents\\Codes\\Java\\JBus\\data\\buses_CS.json";
-            JsonTable<Bus> busList = new JsonTable<>(Bus.class,filepath);
-            List<Bus> filteredBus = filterByDeparture(busList, City.JAKARTA,1, 10);
-            filteredBus.forEach(bus -> System.out.println(bus.toString()));
+            String filepath = "C:\\Users\\Surya\\Documents\\Codes\\Java\\JBus\\data\\accountDatabase.json";
+            JsonTable<Account> accTable = new JsonTable<>(Account.class, filepath);
+
+            Account acc = new Account("Dio", "dio@gmail.com","NgikNgok");
+            accTable.add(acc);
+
+            JsonTable.writeJson(accTable, filepath);
+            for(Account account : accTable){
+                System.out.println(account);
+            }
         }
         catch (Throwable t){
             t.printStackTrace();
