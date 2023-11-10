@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 public class AccountController implements BasicGetController<Account>{
     @JsonAutowired(
             value = Account.class,
-            filepath = "C:\\Users\\Surya\\Documents\\Codes\\Java\\JBus\\src\\main\\java\\com\\SuryaDharmasaputraSoerosoJBusIO\\dbjson")
+            filepath = "src//main//java//com//SuryaDharmasaputraSoerosoJBusIO//json//accountDB.json")
     public static JsonTable<Account> accountTable;
 
     /*
