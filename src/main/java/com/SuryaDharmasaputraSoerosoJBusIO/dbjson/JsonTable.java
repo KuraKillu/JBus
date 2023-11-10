@@ -1,4 +1,4 @@
-package com.SuryaDharmasaputraSoerosoJBusIO;
+package com.SuryaDharmasaputraSoerosoJBusIO.dbjson;
 
 import com.google.gson.Gson;
 import com.google.gson.stream.JsonReader;

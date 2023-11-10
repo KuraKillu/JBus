@@ -1,5 +1,6 @@
 package com.SuryaDharmasaputraSoerosoJBusIO;
-import java.util.*;
+import com.SuryaDharmasaputraSoerosoJBusIO.dbjson.Serializable;
+
 import java.sql.Timestamp;
 
 public class Invoice extends Serializable

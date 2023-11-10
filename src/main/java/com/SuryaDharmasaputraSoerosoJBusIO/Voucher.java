@@ -1,6 +1,8 @@
 package com.SuryaDharmasaputraSoerosoJBusIO;
 
-public class Voucher extends Serializable{
+import com.SuryaDharmasaputraSoerosoJBusIO.dbjson.Serializable;
+
+public class Voucher extends Serializable {
    public String name;
    private boolean used;
    public double minimum, cut;

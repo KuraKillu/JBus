@@ -1,5 +1,7 @@
 package com.SuryaDharmasaputraSoerosoJBusIO;
 
+import com.SuryaDharmasaputraSoerosoJBusIO.dbjson.Serializable;
+
 public class Station extends Serializable
 {
     public City city;

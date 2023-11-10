@@ -1,4 +1,6 @@
 package com.SuryaDharmasaputraSoerosoJBusIO;
+import com.SuryaDharmasaputraSoerosoJBusIO.dbjson.Serializable;
+
 import java.util.*;
 import java.sql.*;
 

@@ -1,9 +1,10 @@
 package com.SuryaDharmasaputraSoerosoJBusIO;
-import java.util.*;
+import com.SuryaDharmasaputraSoerosoJBusIO.dbjson.Serializable;
+
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class Renter extends Serializable{
+public class Renter extends Serializable {
     
     public String address, companyName;
     public String phoneNumber;
