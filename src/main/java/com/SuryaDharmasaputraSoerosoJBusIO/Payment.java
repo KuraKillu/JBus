@@ -6,20 +6,20 @@ import java.sql.*;
 public class Payment extends Invoice{
     private int busId;
     public Timestamp departureDate; 
-    public String busSeat;
+    public List<String> busSeats;
     
-    public Payment (int id, int buyerId, int renterId, int busId, String busSeat, Timestamp departureDate){
+    public Payment (int id, int buyerId, int renterId, int busId, List<String>busSeats, Timestamp departureDate){
         super (buyerId, renterId);
         this.busId = busId;
         this.departureDate = departureDate;
-        this.busSeat = busSeat;
+        this.busSeats = busSeats;
     }
     
-   public Payment (int id, Account buyer, Renter renter, int busId, String busSeat, Timestamp departureDate){
+   public Payment (int id, Account buyer, Renter renter, int busId, List<String> busSeats, Timestamp departureDate){
         super (buyer, renter);
         this.busId = busId;
         this.departureDate = departureDate;
-        this.busSeat = busSeat;
+        this.busSeats = busSeats;
     }
     
     /*public String toString(){
@@ -34,7 +34,7 @@ public class Payment extends Invoice{
     public String getDepartureInfo (){
         SimpleDateFormat penanggalan = new SimpleDateFormat("MMMM dd, yyyy k:m:s");
         return "ID Bus: " + this.busId + " Tanggal Keberangkatan: " + penanggalan.format(departureDate.getTime()) + 
-         " Nomor Kursi: " + this.busSeat;
+         " Nomor Kursi: " + this.busSeats;
     }
     
     public String getTime (){

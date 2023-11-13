@@ -5,23 +5,21 @@ import java.util.*;
 import java.sql.*;
 
 public class Bus extends Serializable {
-    public int capacity;
-    public Facility facility;
+    public int capacity, accountId;
+    public List<Facility> facilities;
     public String name;
     public Price price;
     public Station departure, arrival;
     public BusType busType;
-    public City city;
     public List<Schedule> schedules;
 
-    public Bus(String name, Facility facility, Price price, int capacity, BusType busType,
-               City city, Station departure, Station arrival) {
+    public Bus(String name, List<Facility> facility, Price price, int capacity, BusType busType,
+               Station departure, Station arrival) {
         this.name = name;
         this.capacity = capacity;
-        this.facility = facility;
+        this.facilities = facility;
         this.price = price;
         this.busType = busType;
-        this.city = city;
         this.departure = departure;
         this.arrival = arrival;
         ArrayList<Schedule> jadwal = new ArrayList<>();
@@ -29,7 +27,7 @@ public class Bus extends Serializable {
     }
 
     public String toString() {
-        return "Nama: " + this.name + "\nFasilitas: " + this.facility + "\nHarga: " + this.price + "\nkapasitas: " + this.capacity + "\nTipe Bus: " + this.busType + "\nKota: " + this.city +
+        return "Nama: " + this.name + "\nFasilitas: " + this.facilities + "\nHarga: " + this.price + "\nkapasitas: " + this.capacity + "\nTipe Bus: " + this.busType + "\nKota: " +
                 "\nKeberangkatan: " + this.departure + "\nKedatangan: " + this.arrival +"\n";
     }
 

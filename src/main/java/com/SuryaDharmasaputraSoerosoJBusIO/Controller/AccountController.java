@@ -31,10 +31,7 @@ public class AccountController implements BasicGetController<Account>{
     @Override
     public JsonTable<Account> getJsonTable() {
         return null;
-    }
-
-    @GetMapping("/{id}")
-    String getById(@PathVariable int id) { return "account id " + id + " not found!"; }*/
+    }*/
 
     @GetMapping
     String index() { return "account page"; }
