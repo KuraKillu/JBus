@@ -16,23 +16,6 @@ public class AccountController implements BasicGetController<Account>{
             filepath = "src//main//java//com//SuryaDharmasaputraSoerosoJBusIO//json//accountDB.json")
     public static JsonTable<Account> accountTable;
 
-    /*
-    @PostMapping("/register")
-    Account register
-            (
-                    @RequestParam String name,
-                    @RequestParam String email,
-                    @RequestParam String password
-            )
-    {
-        return new Account(name, email, password);
-    }
-
-    @Override
-    public JsonTable<Account> getJsonTable() {
-        return null;
-    }*/
-
     @GetMapping
     String index() { return "account page"; }
 
@@ -42,17 +25,23 @@ public class AccountController implements BasicGetController<Account>{
 
     @PostMapping("/register")
     BaseResponse<Account> register (
-            @RequestParam String nama,
+            @RequestParam String name,
             @RequestParam String email,
-            @RequestParam String pass){
+            @RequestParam String password){
+        try{
+        Account newAccount = new Account(name, email, password);
 
-        Account newAccount = new Account(nama, email, pass);
+        if (name.isBlank())
+            return new BaseResponse<>(false, "(Nama kosong)", null);
+            else if (newAccount.validate())
+                return new BaseResponse<>(false, "(Email/Password tidak sesuai ketentuan)", null);
+                else if (Algorithm.<Account>exists(accountTable, val -> val.email.equals(email)))
+                    return new BaseResponse<>(false, "(Email sudah ada yang memakai)", null);
 
-        if (nama.isBlank() || !newAccount.validate() || Algorithm.<Account>exists(accountTable, emailVal -> emailVal.email.equals(email)))
-            return new BaseResponse<>(false, "Gagal register", null);
-        else{
-            accountTable.add(newAccount);
-            return new BaseResponse<>(true, "Berhasil register", newAccount);
+        accountTable.add(newAccount);
+        return new BaseResponse<>(true, "Berhasil register", newAccount);
+        }catch (Exception e){
+            return new BaseResponse<>(false, "Akun gagal didaftarkan", null);
         }
     }
 
@@ -60,12 +49,17 @@ public class AccountController implements BasicGetController<Account>{
     BaseResponse<Account> login(
             @RequestParam String email,
             @RequestParam String password){
-        Account newAccount = Algorithm.<Account>find(accountTable, emailVal -> emailVal.email.equals(email) && emailVal.password.equals(password));
 
-        if ( newAccount != null)
-            return new BaseResponse<>(true, "Login berhasil", newAccount);
-        else
-            return new BaseResponse<>(false, "Invalid Account", null);
+        try {
+            Account newAccount = Algorithm.<Account>find(accountTable, val -> val.email.equals(email) && val.password.equals(password));
+
+            if (newAccount != null)
+                return new BaseResponse<>(true, "Login berhasil", newAccount);
+
+            return new BaseResponse<>(false, "(Invalid Account)", null);
+        }catch (Exception e){
+            return new BaseResponse<>(false, "Login tidak berhasil", null);
+        }
     }
 
     @PostMapping ("/{id}/registerRenter")
@@ -74,25 +68,31 @@ public class AccountController implements BasicGetController<Account>{
             @RequestParam String companyName,
             @RequestParam String address,
             @RequestParam String phoneNumber){
-        if (getById(id) == null)
-            return new BaseResponse<>(false, "Invalid Account", null);
-        else{
+        try {
             Account newAccount = getById(id);
-            newAccount.company = new Renter(companyName, phoneNumber, address);
-            Renter companyAcc = newAccount.company;
 
-            return new BaseResponse<>(true, "Register Berhasil", companyAcc);
+            if (getById(id) != null && newAccount.company.equals(companyName)) {
+                Renter renter = new Renter(companyName, address, phoneNumber);
+                newAccount.company = renter;
+                return new BaseResponse<>(true, "Register Berhasil", renter);
+            }
+            return new BaseResponse<>(false, "(Akun tidak valid/sudah ada)", null);
+        }catch (Exception e){
+            return new BaseResponse<>(false, "Renter gagal diregistrasi", null);
         }
     }
 
-    @PostMapping ("/{id}/topUP")
+    @PostMapping ("/{id}/topUp")
     BaseResponse<Double> topUp(
             @PathVariable int id,
-            @RequestParam double amount
-    ){
-        if(Algorithm.<Account>exists(getJsonTable(),t -> t.id == id && t.topUp(amount)))
+            @RequestParam double amount){
+        try{
+        if(Algorithm.<Account>exists(getJsonTable(),val -> val.id == id && val.topUp(amount))){
             return new BaseResponse<>(true, "Top Up Berhasil", getById(id).balance);
-        else
-            return new BaseResponse<>(false, "Invalid Account", null);
+        }
+        return new BaseResponse<>(false, "Invalid Account", null);
+    }catch(Exception e) {
+            return new BaseResponse<>(false, "Top Up tidak Berhasil", null);
+        }
     }
 }

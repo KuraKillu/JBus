@@ -8,25 +8,20 @@ public class Payment extends Invoice{
     public Timestamp departureDate; 
     public List<String> busSeats;
     
-    public Payment (int id, int buyerId, int renterId, int busId, List<String>busSeats, Timestamp departureDate){
+    public Payment (int buyerId, int renterId, int busId, List<String>busSeats, Timestamp departureDate){
         super (buyerId, renterId);
         this.busId = busId;
         this.departureDate = departureDate;
         this.busSeats = busSeats;
     }
     
-   public Payment (int id, Account buyer, Renter renter, int busId, List<String> busSeats, Timestamp departureDate){
+   public Payment (Account buyer, Renter renter, int busId, List<String> busSeats, Timestamp departureDate){
         super (buyer, renter);
         this.busId = busId;
         this.departureDate = departureDate;
         this.busSeats = busSeats;
     }
-    
-    /*public String toString(){
-        return "ID Bus: " + this.busId + " Tanggal Keberangkatan: " + this.departureDate + 
-        " Nomor Kursi: " + this.busSeat;
-    }*/
-    
+
     public int getBusId(){
         return busId;
     }

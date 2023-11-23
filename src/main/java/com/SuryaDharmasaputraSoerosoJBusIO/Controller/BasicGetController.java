@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-public interface BasicGetController  <T extends Serializable>{
+public interface BasicGetController <T extends Serializable>{
     abstract public JsonTable<T> getJsonTable();
 
     @RequestMapping(value = "/page", method = RequestMethod.GET)
