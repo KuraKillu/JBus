@@ -12,7 +12,7 @@ import java.util.List;
 @RequestMapping("/payment")
 public class PaymentController implements BasicGetController<Payment> {
 
-    @JsonAutowired(value = Payment.class, filepath = "src/main/java/com/GiovanChristoffelSihombingJBusRS/json/payment.json")
+    @JsonAutowired(value = Payment.class, filepath = "src/main/java/com/SuryaDharmasaputraSoerosoJBusIO/json/Payment.json")
     public static JsonTable<Payment> paymentTable;
 
     public JsonTable<Payment> getJsonTable(){
