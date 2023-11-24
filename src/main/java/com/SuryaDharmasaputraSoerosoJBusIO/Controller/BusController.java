@@ -17,7 +17,7 @@ import java.util.List;
 public class BusController implements BasicGetController<Bus>{
 
     @JsonAutowired(value = Bus.class, filepath =
-            "src\\main\\java\\com\\SuryaDharmasaputraSoerosoJBusIO\\json\\station.json")
+            "src/main/java/com/SuryaDharmasaputraSoerosoJBusIO/json/station.json")
     public static JsonTable<Bus> busTable;
 
     public JsonTable<Bus> getJsonTable() {

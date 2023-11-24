@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/station")
 public class StationController implements BasicGetController<Station> {
-    public static @JsonAutowired(value = Station.class, filepath = "src\\main\\java\\com\\SuryaDharmasaputraSoerosoJBusIO\\json\\station.json") JsonTable<Station> stationTable;
+    public static @JsonAutowired(value = Station.class, filepath = "src/main/java/com/SuryaDharmasaputraSoerosoJBusIO/json/station.json") JsonTable<Station> stationTable;
     @Override
     public JsonTable<Station> getJsonTable() {
         return stationTable;
