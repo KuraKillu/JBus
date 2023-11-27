@@ -4,10 +4,7 @@ import com.SuryaDharmasaputraSoerosoJBusIO.*;
 import com.SuryaDharmasaputraSoerosoJBusIO.dbjson.JsonTable;
 import com.SuryaDharmasaputraSoerosoJBusIO.dbjson.JsonAutowired;
 
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.sql.Timestamp;
 import java.util.List;
@@ -73,4 +70,9 @@ public class BusController implements BasicGetController<Bus>{
             return new BaseResponse<>(false, "Gagal melakukan operasi", null);
         }
     }
+
+    @GetMapping("/getMyBus")
+    public List<Bus> getMyBus(@RequestParam int accountId) {
+        return Algorithm.<Bus>collect(getJsonTable(),
+                b->b.accountId==accountId);}
 }
