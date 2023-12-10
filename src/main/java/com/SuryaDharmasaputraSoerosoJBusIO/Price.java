@@ -1,45 +1,46 @@
 package com.SuryaDharmasaputraSoerosoJBusIO;
 
-public class Price
-{
-    public double price, rebate;
-    //public int discount;
-    
-    public Price(double price){
+/**
+ * The Price class represents pricing information including the base price and any associated rebate.
+ */
+public class Price {
+    /**
+     * The base price before any deductions or rebates.
+     */
+    public double price;
+
+    /**
+     * The amount of rebate applied to the price.
+     */
+    public double rebate;
+
+    /**
+     * Constructs a Price object with a given base price and zero rebate.
+     *
+     * @param price The base price of the product/service.
+     */
+    public Price(double price) {
         this.price = price;
-        //this.discount= 0;
         this.rebate = 0;
     }
-    
-    /*public Price (double price, int discount){
-        this.price = price;
-        this.discount = discount;
-        this.rebate = 0;
-    }*/
-    
-    public Price(double price, double rebate){
+
+    /**
+     * Constructs a Price object with a given base price and rebate amount.
+     *
+     * @param price  The base price of the product/service.
+     * @param rebate The amount of rebate applied to the price.
+     */
+    public Price(double price, double rebate) {
         this.price = price;
         this.rebate = rebate;
-        //this.discount = 0;
-    } 
-    
-    /*private double getDiscountedPrice(){
-        if(this.discount >= 100.0){
-            return 0.0;
-        }else{
-            return this.price - (this.discount/100 * this.price);
-        }
     }
-    
-    private double getRebatedPrice(){
-        if (this.rebate > this.price){
-            return 0.0;
-        }else{
-            return this.price - this.rebate;
-        }
-    }*/
-    
-    public String toString(){
-        return "\n>price: "+ this.price +"\n>rebate: " + this.rebate;
+
+    /**
+     * Generates a string representation of the Price object.
+     *
+     * @return A string containing the base price and rebate of the Price object.
+     */
+    public String toString() {
+        return "\n>price: " + this.price + "\n>rebate: " + this.rebate;
     }
 }

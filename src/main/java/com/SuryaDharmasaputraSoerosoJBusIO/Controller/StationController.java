@@ -9,19 +9,36 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * Controller handling station-related operations.
+ */
 @RestController
 @RequestMapping("/station")
 public class StationController implements BasicGetController<Station> {
+    /** The JSON table containing Station objects. */
     public static @JsonAutowired(value = Station.class, filepath = "src/main/java/com/SuryaDharmasaputraSoerosoJBusIO/json/station.json") JsonTable<Station> stationTable;
     @Override
     public JsonTable<Station> getJsonTable() {
         return stationTable;
     }
 
+    /**
+     * Retrieves all stations.
+     *
+     * @return A list of all Station objects
+     */
     //Add new Station
     @GetMapping("/getAll")
     public List<Station> getAllStation() {return getJsonTable();}
 
+    /**
+     * Creates a new station.
+     *
+     * @param city        The city of the station
+     * @param stationName The name of the station
+     * @param address     The address of the station
+     * @return BaseResponse indicating the result of creating a station
+     */
     @PostMapping("/create")
     public BaseResponse<Station> createStation(
             @RequestParam String city,

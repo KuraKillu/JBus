@@ -7,10 +7,15 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-
+/**
+ * Controller handling account-related operations.
+ */
 @RestController
 @RequestMapping("/account")
 public class AccountController implements BasicGetController<Account>{
+    /**
+     * The table containing Account objects.
+     */
     @JsonAutowired(
             value = Account.class,
             filepath = "src//main//java//com//SuryaDharmasaputraSoerosoJBusIO//json//accountDB.json")
@@ -19,10 +24,23 @@ public class AccountController implements BasicGetController<Account>{
     @GetMapping
     String index() { return "account page"; }
 
+    /**
+     * Returns the JSON table containing Account objects.
+     *
+     * @return The JSON table of Account objects
+     */
     public JsonTable<Account> getJsonTable(){
         return accountTable;
     }
 
+    /**
+     * Handles registration of a new account.
+     *
+     * @param name     The name of the account owner
+     * @param email    The email of the account
+     * @param password The password of the account
+     * @return BaseResponse indicating the result of the registration process
+     */
     @PostMapping("/register")
     BaseResponse<Account> register (
             @RequestParam String name,
@@ -45,6 +63,13 @@ public class AccountController implements BasicGetController<Account>{
         }
     }
 
+    /**
+     * Handles login for an account.
+     *
+     * @param email    The email of the account
+     * @param password The password of the account
+     * @return BaseResponse indicating the result of the login process
+     */
     @PostMapping("/login")
     BaseResponse<Account> login(
             @RequestParam String email,
@@ -62,6 +87,15 @@ public class AccountController implements BasicGetController<Account>{
         }
     }
 
+    /**
+     * Registers a Renter for a specific account.
+     *
+     * @param id           The ID of the account
+     * @param companyName  The name of the company associated with the renter
+     * @param address      The address of the renter
+     * @param phoneNumber  The phone number of the renter
+     * @return BaseResponse indicating the result of the renter registration process
+     */
     @PostMapping ("/{id}/registerRenter")
     BaseResponse<Renter> registerRenter(
             @PathVariable int id,
@@ -82,6 +116,13 @@ public class AccountController implements BasicGetController<Account>{
         }
     }
 
+    /**
+     * Handles top-up operation for an account.
+     *
+     * @param id     The ID of the account
+     * @param amount The amount to be topped up
+     * @return BaseResponse indicating the result of the top-up operation
+     */
     @PostMapping ("/{id}/topUp")
     BaseResponse<Double> topUp(
             @PathVariable int id,

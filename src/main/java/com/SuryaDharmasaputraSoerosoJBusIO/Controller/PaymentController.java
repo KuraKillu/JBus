@@ -8,20 +8,44 @@ import org.springframework.web.bind.annotation.*;
 import java.sql.Timestamp;
 import java.util.List;
 
+/**
+ * Controller handling payment-related operations.
+ */
 @RestController
 @RequestMapping("/payment")
 public class PaymentController implements BasicGetController<Payment> {
 
+    /** The JSON table containing Payment objects. */
     @JsonAutowired(value = Payment.class, filepath = "src/main/java/com/SuryaDharmasaputraSoerosoJBusIO/json/Payment.json")
     public static JsonTable<Payment> paymentTable;
 
+    /**
+     * Retrieves the JSON table containing Payment objects.
+     *
+     * @return The JSON table of Payment objects
+     */
     public JsonTable<Payment> getJsonTable(){
         return paymentTable;
     }
 
+    /**
+     * Returns a string indicating the payment page.
+     *
+     * @return A string representing the payment page
+     */
     @GetMapping
     String index() { return "payment page"; }
 
+    /**
+     * Makes a booking/payment for bus seats.
+     *
+     * @param buyerId       The ID of the buyer
+     * @param renterId      The ID of the renter
+     * @param busId         The ID of the bus
+     * @param busSeats      The list of bus seats to book
+     * @param departureDate The departure date for the booking
+     * @return BaseResponse indicating the result of the booking/payment process
+     */
     @PostMapping("/makeBooking")
     BaseResponse<Payment> makeBooking(
             @RequestParam int buyerId,
@@ -50,6 +74,12 @@ public class PaymentController implements BasicGetController<Payment> {
         }
     }
 
+    /**
+     * Accepts a payment with the specified ID.
+     *
+     * @param id The ID of the payment to accept
+     * @return BaseResponse indicating the result of accepting the payment
+     */
     @PostMapping("/{id}/accept")
     public BaseResponse<Payment> accept(@PathVariable int id){
         try{
@@ -65,6 +95,12 @@ public class PaymentController implements BasicGetController<Payment> {
         }
     }
 
+    /**
+     * Cancels a payment with the specified ID.
+     *
+     * @param id The ID of the payment to cancel
+     * @return BaseResponse indicating the result of canceling the payment
+     */
     @PostMapping("/{id}/cancel")
     public BaseResponse<Payment> cancel (@PathVariable int id){
         try {

@@ -1,7 +1,9 @@
 package com.SuryaDharmasaputraSoerosoJBusIO;
 
-public enum BusType
-{
+/**
+ * The BusType enum represents different types of buses.
+ */
+public enum BusType {
     REGULER,
     HIGH_DECKER,
     MINIBUS,

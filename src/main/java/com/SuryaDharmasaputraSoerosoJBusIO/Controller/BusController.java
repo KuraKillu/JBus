@@ -9,18 +9,40 @@ import org.springframework.web.bind.annotation.*;
 import java.sql.Timestamp;
 import java.util.List;
 
+/**
+ * Controller handling bus-related operations.
+ */
 @RestController
 @RequestMapping("/bus")
 public class BusController implements BasicGetController<Bus>{
 
+    /** The JSON table containing Bus objects. */
     @JsonAutowired(value = Bus.class, filepath =
             "src/main/java/com/SuryaDharmasaputraSoerosoJBusIO/json/bus.json")
     public static JsonTable<Bus> busTable;
 
+    /**
+     * Retrieves the JSON table containing Bus objects.
+     *
+     * @return The JSON table of Bus objects
+     */
     public JsonTable<Bus> getJsonTable() {
         return null;
     }
 
+    /**
+     * Creates a new bus.
+     *
+     * @param accountId         The ID of the account associated with the bus
+     * @param name              The name of the bus
+     * @param capacity          The capacity of the bus
+     * @param facilities        The list of facilities available in the bus
+     * @param busType           The type of the bus
+     * @param price             The price of the bus
+     * @param stationDepartureId The ID of the departure station
+     * @param stationArrivalId  The ID of the arrival station
+     * @return BaseResponse indicating the result of the bus creation process
+     */
     @PostMapping("/create")
     public BaseResponse<Bus> create(
             @RequestParam int accountId,
@@ -47,6 +69,13 @@ public class BusController implements BasicGetController<Bus>{
        }
     }
 
+    /**
+     * Adds a schedule for a specific bus.
+     *
+     * @param busId The ID of the bus to add the schedule for
+     * @param time  The time for the new schedule
+     * @return BaseResponse indicating the result of the schedule addition process
+     */
     @PostMapping("/addSchedule")
     public BaseResponse<Bus> addSchedule(
             @RequestParam int busId,
@@ -71,6 +100,12 @@ public class BusController implements BasicGetController<Bus>{
         }
     }
 
+    /**
+     * Retrieves buses associated with a specific account.
+     *
+     * @param accountId The ID of the account to retrieve buses for
+     * @return A list of Bus objects associated with the specified account
+     */
     @GetMapping("/getMyBus")
     public List<Bus> getMyBus(@RequestParam int accountId) {
         return Algorithm.<Bus>collect(getJsonTable(),
