@@ -23,14 +23,6 @@ public class Account extends Serializable {
     public String toString(){
         return "\nemail: " + this.email + "\nnama: " + this.name + "\nPass: " + this.password;
     }
-    
-    /*public boolean read(String content){
-        return true;
-    }
-    
-    public Object write(){
-        return 0;
-    }*/
 
     public boolean validate(){
         Pattern passPattern = Pattern.compile(REGEX_PASSWORD);

@@ -1,11 +1,11 @@
 package com.SuryaDharmasaputraSoerosoJBusIO.Controller;
 
-import com.SuryaDharmasaputraSoerosoJBusIO.Account;
+import com.SuryaDharmasaputraSoerosoJBusIO.*;
 import com.SuryaDharmasaputraSoerosoJBusIO.dbjson.JsonAutowired;
 import com.SuryaDharmasaputraSoerosoJBusIO.dbjson.JsonTable;
-import com.SuryaDharmasaputraSoerosoJBusIO.Algorithm;
-import com.SuryaDharmasaputraSoerosoJBusIO.Renter;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 
 @RestController
@@ -71,7 +71,7 @@ public class AccountController implements BasicGetController<Account>{
         try {
             Account newAccount = getById(id);
 
-            if (getById(id) != null && newAccount.company.equals(companyName)) {
+            if (getById(id) != null) {
                 Renter renter = new Renter(companyName, address, phoneNumber);
                 newAccount.company = renter;
                 return new BaseResponse<>(true, "Register Berhasil", renter);

@@ -7,6 +7,8 @@ import com.SuryaDharmasaputraSoerosoJBusIO.dbjson.JsonAutowired;
 import com.SuryaDharmasaputraSoerosoJBusIO.dbjson.JsonTable;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/station")
 public class StationController implements BasicGetController<Station> {
@@ -17,10 +19,13 @@ public class StationController implements BasicGetController<Station> {
     }
 
     //Add new Station
+    @GetMapping("/getAll")
+    public List<Station> getAllStation() {return getJsonTable();}
+
     @PostMapping("/create")
     public BaseResponse<Station> createStation(
-            @RequestParam String stationName,
             @RequestParam String city,
+            @RequestParam String stationName,
             @RequestParam String address
     ) {
         try {
@@ -48,5 +53,4 @@ public class StationController implements BasicGetController<Station> {
             return new BaseResponse<>(false, "An error occurred while adding the station", null);
         }
     }
-
 }

@@ -14,7 +14,7 @@ import java.util.List;
 public class BusController implements BasicGetController<Bus>{
 
     @JsonAutowired(value = Bus.class, filepath =
-            "src/main/java/com/SuryaDharmasaputraSoerosoJBusIO/json/station.json")
+            "src/main/java/com/SuryaDharmasaputraSoerosoJBusIO/json/bus.json")
     public static JsonTable<Bus> busTable;
 
     public JsonTable<Bus> getJsonTable() {
@@ -34,7 +34,7 @@ public class BusController implements BasicGetController<Bus>{
        try {
            if (AccountController.accountTable.get(accountId) == null || AccountController.accountTable.get(accountId).company == null)
                return new BaseResponse<>(false, "Account is not valid", null);
-           if (StationController.stationTable.get(stationDepartureId) == null || StationController.stationTable.get(stationArrivalId) != null)
+           if (StationController.stationTable.get(stationDepartureId) == null || StationController.stationTable.get(stationArrivalId) == null)
                return new BaseResponse<>(false, "Station is not valid", null);
 
            Price priceNew;
@@ -74,5 +74,6 @@ public class BusController implements BasicGetController<Bus>{
     @GetMapping("/getMyBus")
     public List<Bus> getMyBus(@RequestParam int accountId) {
         return Algorithm.<Bus>collect(getJsonTable(),
-                b->b.accountId==accountId);}
+                b->b.accountId==accountId);
+    }
 }
