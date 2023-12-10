@@ -1,5 +1,5 @@
 # JBus
-JBus merupakan projek dalam bahasa Java yang diperuntukkan sebagai back-end dari program android bernama JBus.
+Object Oriented Programming Practice
 
 ## Author
 Surya Dharmasaputra Soeroso
